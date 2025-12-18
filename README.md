@@ -1,4 +1,4 @@
-# 微信自动添加脚本
+# jacko 自用 Python 项目模板
 
 ## 📁 文件结构
 ```
@@ -29,18 +29,25 @@ jacko_py_template/
 ```
 
 ## 🚀 使用方法
-1. 激活环境
-    ```sh
-    .\.venv\Scripts\activate
-    ```
+激活环境
+### Linux
+```sh
+source .venv/bin/activate
+```
+### Windows
+```sh
+.\.venv\Scripts\activate
+```
 
-2. 初始化项目
-    ```sh
-    pip install -e .
-    ```
+初始化项目
+```sh
+pip install -e .
+```
 
-3. 导出 whl 包
-    ```sh
-    pip install build
-    python -m build
-    ```
+导出 whl 包
+```sh
+pip install build
+```
+```sh
+python -m build
+```
