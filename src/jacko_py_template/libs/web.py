@@ -34,6 +34,16 @@ def _web_retry(func: callable):
 
 class Web:
     s = requests.session()
-    s.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0"
+    s.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0"
     
-    
+    # example
+    @classmethod
+    @_web_retry
+    def job_search(cls, page: int = 1):
+        url = "https://examle.com/search"
+        params = {
+            "page": page
+        }
+        resp = cls.s.get(url, params=params)
+
+        return resp
