@@ -11,4 +11,5 @@ class Job(SQLModel, table=True):
 
     order: Optional[str] = Field(default=None, primary_key=True)
     name: Optional[str] = Field(default=None)
+    address: Optional[str] = Field(default=None)
     

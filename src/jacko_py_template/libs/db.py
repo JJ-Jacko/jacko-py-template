@@ -4,7 +4,9 @@ from typing import Dict
 
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import OperationalError
+from sqlmodel import Session
 
+from jacko_py_template.libs.datas import Job
 from jacko_py_template.libs.waiting import Waiting
 
 
@@ -60,4 +62,26 @@ class DB:
     def __init__(self, engine: Engine):
         self.engine = engine
     
-    
+    # Example
+    @_db_retry
+    def save_job(
+            self,
+            order: str,
+            name: str = _UNSET,
+            address: str = _UNSET
+    ):
+        payload = {
+            "name": name,
+            "address": address
+        }
+        updates = _get_fields_setted(payload)
+
+        with Session(self.engine) as s:
+            job = s.get(Job, order)
+            if job:
+                for field, value in updates.items():
+                    setattr(job, field, value)
+            else:
+                s.add(Job(order=order, **updates))
+            
+            s.commit()
