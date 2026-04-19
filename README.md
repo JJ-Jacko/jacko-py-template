@@ -1,35 +1,41 @@
-# jacko 自用 Python 项目模板
+# Jacko's Personal Python Project Template
 
-## 📁 文件结构
+**Languages:** [简中](README_zh_cn.md) | [繁中](README_zh_hk.md)
+
+## 📋 Description
+Python is a language with a long history and significant legacy issues, and there is currently no official modern template standard, which can lead to various problems during use.
+This project is my personal Python project template, and I will add my own encapsulations to it so that I can quickly set up a Python project in the future.
+
+## 📁 File Structure
 ```
 jacko_py_template/
-├── src/jacko_py_template/  # 项目主要代码
+├── src/jacko_py_template/  # Main project code
 |   ├── libs/
-|   |   ├── db.py           # 数据库相关
-|   |   ├── web.py          # 网络请求相关
+|   |   ├── db.py           # Database related
+|   |   ├── web.py          # Network request related
 |   |   |
-|   |   ├── dicts.py        # TypeDict 类
-|   |   ├── datas.py        # Dataclass 类
-|   |   ├── exceptions.py   # 异常类
+|   |   ├── dicts.py        # TypeDict class
+|   |   ├── datas.py        # Dataclass class
+|   |   ├── exceptions.py   # Exception class
 |   |   |
-|   |   ├── env.py          # 环境相关
-|   |   ├── inputing.py     # 输入相关
-|   |   ├── log.py          # 日志相关
-|   |   ├── waiting.py      # 等待相关
+|   |   ├── env.py          # Environment related
+|   |   ├── inputing.py     # Input related
+|   |   ├── log.py          # Log related
+|   |   ├── waiting.py      # Waiting related
 |   |   |
-|   |   └── other.py        # 其他库
+|   |   └── other.py        # Other libraries
 |   |
-|   └── cli.py              # 命令行入口
-├── test/                   # 项目测试代码
-├── logs/                   # 运行日志
-├── pyproject.toml          # Python 项目配置
-├── .vscode/launch.json     # VSCode 配置
-├── .gitignore              # Git 排除项
-└── README.md               # 项目自述文件
+|   └── main.py             # Entry point
+├── test/                   # Project test code
+├── logs/                   # Runtime logs
+├── pyproject.toml          # Python project configuration
+├── .vscode/launch.json     # VSCode configuration
+├── .gitignore              # Git ignore file
+└── README.md               # Project README file
 ```
 
-## 🚀 使用方法
-激活环境
+## 🚀 Usage
+### Activate Environment
 ```sh
 uv sync
 ```
@@ -41,3 +47,14 @@ uv sync
     ```sh
     .\.venv\Scripts\activate
     ```
+
+### Run
+The following commands can be created in the `pyproject.toml` file
+#### Search feature
+```sh
+run-search
+```
+#### fill feature
+```sh
+run-fill
+```
