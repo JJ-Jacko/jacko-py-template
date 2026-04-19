@@ -30,24 +30,14 @@ jacko_py_template/
 
 ## 🚀 使用方法
 激活环境
-### Linux
 ```sh
-source .venv/bin/activate
+uv sync
 ```
-### Windows
-```sh
-.\.venv\Scripts\activate
-```
-
-初始化项目
-```sh
-pip install -e .
-```
-
-导出 whl 包
-```sh
-pip install build
-```
-```sh
-python -m build
-```
+* Linux
+    ```sh
+    source .venv/bin/activate
+    ```
+* Windows
+    ```sh
+    .\.venv\Scripts\activate
+    ```
