@@ -3,7 +3,7 @@ import requests
 from jacko_py_template.libs.waiting import Waiting
 
 
-def web_retry(func: callable):
+def _web_retry(func: callable):
     """修饰 Web 请求的函数断联后尝试重连
 
     Args:
@@ -29,3 +29,9 @@ def web_retry(func: callable):
     
     return wrapper
 
+
+class Web:
+    s = requests.session()
+    s.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0"
+    
+    
