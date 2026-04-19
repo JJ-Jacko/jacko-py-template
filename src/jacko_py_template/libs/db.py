@@ -1,9 +1,23 @@
+from typing import Dict
+
+from sqlalchemy.engine import Engine
 from sqlalchemy.exc import OperationalError
 
 from jacko_py_template.libs.waiting import Waiting
 
 
-def db_retry(func: callable):
+_UNSET = object()
+
+
+def _get_fields_setted(payload: Dict[str, any]):
+    return {
+        k: v
+        for k, v in payload.items()
+        if v is not _UNSET
+    }
+
+
+def _db_retry(func: callable):
     """修饰访问数据库的函数断联后尝试重连
 
     Args:
@@ -28,3 +42,11 @@ def db_retry(func: callable):
     
     return wrapper
 
+
+class DB:
+    engine: Engine
+    
+    def __init__(self, engine: Engine):
+        self.engine = engine
+    
+    
