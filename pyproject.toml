@@ -8,7 +8,8 @@ dependencies = [
 ]
 
 [project.scripts]
-test-run = "jacko_py_template.cli:main"
+run-search = "jacko_py_template.main:search"
+run-fill = "jacko_py_template.main:fill"
 
 [build-system]
 requires = ["hatchling"]
