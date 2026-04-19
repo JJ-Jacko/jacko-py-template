@@ -1,3 +1,5 @@
+"""Waiting related classes and functions"""
+
 import random
 import time
 

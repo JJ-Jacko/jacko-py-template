@@ -1,3 +1,5 @@
+"""Environment operations"""
+
 import ctypes
 
 from sqlalchemy.engine import Engine
@@ -7,7 +9,6 @@ from jacko_py_template.libs.datas import Job
 
 
 def run_in_administrator():
-    """是否以管理员权限运行"""
     
     match ctypes.windll.shell32.IsUserAnAdmin():
         case 0:

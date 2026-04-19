@@ -1,3 +1,5 @@
+"""Web operations"""
+
 import requests
 
 from jacko_py_template.libs.waiting import Waiting

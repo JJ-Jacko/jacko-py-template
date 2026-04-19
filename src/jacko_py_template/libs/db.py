@@ -1,3 +1,5 @@
+"""Database operations"""
+
 from typing import Dict
 
 from sqlalchemy.engine import Engine
@@ -10,6 +12,15 @@ _UNSET = object()
 
 
 def _get_fields_setted(payload: Dict[str, any]):
+    """Get the fields that have been set in the payload 获取已设置的字段
+
+    Args:
+        payload: The payload containing the fields 包含字段的有效负载
+
+    Returns:
+        A dictionary containing only the fields that have been set 仅包含已设置字段的字典
+    """
+    
     return {
         k: v
         for k, v in payload.items()
@@ -18,24 +29,24 @@ def _get_fields_setted(payload: Dict[str, any]):
 
 
 def _db_retry(func: callable):
-    """修饰访问数据库的函数断联后尝试重连
+    """Decorator for retrying database operations in case of disconnection 修饰访问数据库的函数断联后尝试重连
 
     Args:
-        func (callable): 访问数据库的函数
+        func (callable): The function that accesses the database 访问数据库的函数
     Raises:
-        Exception: 多次尝试重连都无法连上
+        Exception: Raised when multiple attempts to reconnect fail 多次尝试重连都无法连上
     """
     
     def wrapper(*args, **kwargs):
         count_retry = 0
         while True:
             if count_retry > 10:
-                raise Exception("数据库连接异常")
+                raise Exception("Database connection failed after multiple retries")
             try:
                 result = func(*args, **kwargs)
             except OperationalError:
                 count_retry += 1
-                Waiting.normal(10, "[n]s 后尝试重连")
+                Waiting.normal(10, "Reconnect in [n]s")
                 continue
             break
         return result

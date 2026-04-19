@@ -1,16 +1,15 @@
+"""Input operations"""
+
 from typing import List
 
 
 class Input:
-    """输入相关的类"""
-    
     @classmethod
     def texts(cls, prompt: str, max_length: int = None) -> List[str | None]:
-        """获取连续的输入文本的列表 直接回车则停止输入
+        """Get a list of consecutive input texts. Press Enter to stop input 获取连续的输入文本的列表，直接回车则停止输入
 
         Args:
-            prompt (str): 提示词
-            max_length (int): 允许的最大长度 超过则停止输入
+            max_length: The maximum allowed length. Input stops when exceeded 允许的最大长度，超过则停止输入
         """
         
         print(f"{15 * '-'} {prompt} {15 * '-'}")
@@ -24,7 +23,7 @@ class Input:
                     break
                 
                 if text in results:
-                    raise ValueError("不允许输入同样的内容")
+                    raise ValueError("The same content is not allowed")
                 
                 results.append(text)
             
@@ -36,7 +35,7 @@ class Input:
                     break
                 
                 if text in results:
-                    raise ValueError("不允许输入同样的内容")
+                    raise ValueError("The same content is not allowed")
                 
                 results.append(text)
             
@@ -44,11 +43,8 @@ class Input:
     
     @classmethod
     def long_text(cls, prompt: str) -> str:
-        """获取连续的输入文本 直接回车则停止输入
+        """Get a long text input. Press Enter twice to stop input 获取连续的输入文本，直接回车则停止输入"""
 
-        Args:
-            prompt (str): 提示词
-        """
         inputs = cls.texts(prompt)
 
         return '\n'.join(inputs)
@@ -59,14 +55,13 @@ class Input:
             prompt: str,
             options: List[str]
     ):
-        """获取用户输入选项
+        """Get the user input option 获取用户输入选项
 
         Args:
-            prompt (str): 提示词
-            options (List[str]): 预设选项
+            options: 预设选项
 
         Returns:
-            index (int): 对应选项索引
+            index: 对应选项索引
         """
         
         while True:
@@ -80,11 +75,7 @@ class Input:
             cls,
             prompt: str
     ):
-        """获取用户是否确定
-
-        Args:
-            prompt (str): 提示词
-        """
+        """Get the user confirmation 获取用户是否确定"""
         
         while True:
             text = input(prompt)
@@ -96,4 +87,3 @@ class Input:
                     return False
                 case _:
                     continue
-

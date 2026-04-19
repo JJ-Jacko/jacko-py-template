@@ -1,4 +1,5 @@
-"""logging utils"""
+"""Logging utils"""
+
 import logging
 import logging.handlers
 from pathlib import Path
@@ -18,9 +19,8 @@ def get_logger(
 ):
     """
     Args:
-        name: 日志名字
-        console: 输出到控制台
-        file: 输出到文件
+        console: output to console 输出到控制台
+        file: output to file 输出到文件
     """
     
     log_dir = Path("logs")

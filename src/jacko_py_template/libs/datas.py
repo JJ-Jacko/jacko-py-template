@@ -1,3 +1,5 @@
+"""Datasclasses, sqlmodel, pydantic, etc."""
+
 from typing import Optional
 
 from sqlmodel import SQLModel
