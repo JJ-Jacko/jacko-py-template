@@ -22,7 +22,10 @@ def _web_retry(func: callable):
                 raise Exception("Web connection failed after multiple retries")
             try:
                 result = func(*args, **kwargs)
-            except requests.exceptions.ConnectionError:
+            except (
+                requests.exceptions.ConnectionError,
+                requests.exceptions.ReadTimeout
+            ):
                 count_retry += 1
                 Waiting.normal(10, "Reconnect in [n]s")
                 continue
