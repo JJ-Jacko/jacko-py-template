@@ -1,5 +1,6 @@
 """Database operations"""
 
+import functools
 from typing import Dict
 
 from sqlalchemy.engine import Engine
@@ -30,15 +31,14 @@ def _get_fields_setted(payload: Dict[str, any]):
     }
 
 
-def _db_retry(func: callable):
+def _db_retry(func):
     """Decorator for retrying database operations in case of disconnection 修饰访问数据库的函数断联后尝试重连
 
-    Args:
-        func (callable): The function that accesses the database 访问数据库的函数
     Raises:
         Exception: Raised when multiple attempts to reconnect fail 多次尝试重连都无法连上
     """
     
+    @functools.wraps(func)
     def wrapper(*args, **kwargs):
         count_retry = 0
         while True:
@@ -52,7 +52,6 @@ def _db_retry(func: callable):
                 continue
             break
         return result
-    
     return wrapper
 
 
