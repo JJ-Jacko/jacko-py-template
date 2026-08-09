@@ -2,11 +2,6 @@
 
 import ctypes
 
-from sqlalchemy.engine import Engine
-from sqlmodel import create_engine
-
-from jacko_py_template.datas import Job
-
 
 def run_in_administrator():
     
@@ -17,13 +12,3 @@ def run_in_administrator():
             return True
         case _:
             raise Exception
-
-
-def get_engine(file: str = "data.db"):
-    
-    return create_engine(f"sqlite:///{file}")
-
-
-def init_database(engine: Engine):
-    Job.metadata.create_all(engine)
-    # ... other tables

@@ -3,9 +3,10 @@
 import functools
 import itertools
 import time
+from pathlib import Path
 
 import sqlalchemy
-from sqlalchemy.engine import Engine
+from sqlmodel import create_engine
 from sqlmodel import Session
 
 from jacko_py_template.datas import Job
@@ -52,10 +53,43 @@ def db_retry(func):
 
 
 class DB:
-    engine: Engine
+    engine: sqlalchemy.Engine
     
-    def __init__(self, engine: Engine):
-        self.engine = engine
+    def __init__(
+            self,
+            database_file: Path,
+            *,
+            read_only: bool
+    ):
+        """
+        Args:
+            read_only:
+                If you only want to query data, set it True.
+                Else you want to write data, set it False.
+
+        Raises:
+            FileNotFoundError: Database file does not exist when `read_only` set True.
+        """
+        
+        if read_only:
+            if not database_file.exists():
+                raise FileNotFoundError((
+                    f"Database file {database_file} does not exist."
+                    "Can not open in read-only mode"
+                ))
+            
+            engine = create_engine(f"sqlite:///file:{database_file}?mode=ro&uri=true")
+            self.engine = engine
+        else:
+            engine = create_engine(f"sqlite:///{database_file}")
+            self.engine = engine
+            
+            if not database_file.exists():
+                self.__create_database()
+    
+    @db_retry
+    def __create_database(self):
+        Job.metadata.create_all(self.engine)
     
     # Example
     @db_retry
