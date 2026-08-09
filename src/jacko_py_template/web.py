@@ -1,51 +1,108 @@
 """Web operations"""
 
 import functools
+import itertools
+import socket
+import time
 
-import requests
+import httpx
 
-from jacko_py_template.waiting import Waiting
+from jacko_py_template import context
+from jacko_py_template.exceptions import WebRetryExansted
 
 
-def _web_retry(func):
-    """Decorator for retrying web operations in case of disconnection 修饰 Web 请求的函数断联后尝试重连
+__all__ = [
+    "proxy_server_active",
+    "Web",
+]
+
+
+def web_retry(func):
+    """
+    Decorator for retrying web operations in case of disconnection.
+    修饰 Web 请求的函数断联后尝试重连
 
     Raises:
-        Exception: Raised when multiple retry attempts fail 多次尝试重连都无法连上
+        WebRetryExansted:
+            Raised when multiple retry attempts fail.
+            多次尝试重连都无法连上
     """
     
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        count_retry = 0
-        while True:
-            if count_retry > 10:
-                raise Exception("Web connection failed after multiple retries")
+        for attempt in itertools.count(0):
+            if attempt > 3:
+                raise WebRetryExansted("Web connection failed after multiple retries")
+            
             try:
-                result = func(*args, **kwargs)
+                resp: httpx.Response = func(*args, **kwargs)
             except (
-                requests.exceptions.ConnectionError,
-                requests.exceptions.ReadTimeout
+                httpx.ConnectError,
+                httpx.ConnectTimeout
             ):
-                count_retry += 1
-                Waiting.normal(10, "Reconnect in [n]s")
+                time.sleep(3)
                 continue
+            
             break
-        return result
+        
+        return resp
+    
     return wrapper
 
 
-class Web:
-    s = requests.session()
-    s.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0"
+def proxy_server_active(
+        host: str,
+        port: int,
+        timeout: float = 3.0
+):
+    """Check the proxy server active."""
+
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except (socket.timeout, ConnectionRefusedError, OSError):
+        return False
     
-    # example
-    @classmethod
-    @_web_retry
-    def job_search(cls, page: int = 1):
-        url = "https://examle.com/search"
+    return False
+
+
+class Web:
+    client: httpx.Client
+
+    def __init__(self):
+        self.client = None
+        self.__reset_client()
+
+    def __reset_client(
+            self,
+            porxy_url: str = None
+    ):
+        headers = {
+            "User-Agent": context.USER_AGENT
+        }
+    
+        if isinstance(self.client, httpx.Client):
+            self.client.close()
+        
+        self.client = httpx.Client(
+            base_url=context.BASE_URLS.EXAMPLE,
+            headers=headers,
+            proxy=porxy_url
+        )
+    
+    def set_proxy(
+            self,
+            host: str,
+            port: int
+    ):        
+        self.__reset_client(f"http://{host}:{port}")
+
+    @web_retry
+    def job_search(self, page: int = 1):
+        url = "search/"
         params = {
             "page": page
         }
-        resp = cls.s.get(url, params=params)
+        resp = self.client.get(url, params=params)
 
         return resp

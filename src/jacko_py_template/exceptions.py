@@ -1,2 +1,6 @@
 class DatabaseReadOnlyError(Exception):
     ...
+
+
+class WebRetryExansted(Exception):
+    ...
