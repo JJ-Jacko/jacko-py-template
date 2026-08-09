@@ -1,38 +1,53 @@
 """Database operations"""
 
 import functools
+import itertools
+import time
 
+import sqlalchemy
 from sqlalchemy.engine import Engine
-from sqlalchemy.exc import OperationalError
 from sqlmodel import Session
 
 from jacko_py_template.datas import Job
+from jacko_py_template.exceptions import DatabaseReadOnlyError
 from jacko_py_template.types import UNSET
 from jacko_py_template.other import get_fields_setted
-from jacko_py_template.waiting import Waiting
 
 
-def _db_retry(func):
-    """Decorator for retrying database operations in case of disconnection 修饰访问数据库的函数断联后尝试重连
+__all__ = [
+    "DB",
+]
+
+
+def db_retry(func):
+    """
+    Decorator for retrying database operations in case of disconnection.
+    修饰访问数据库的函数断联后尝试重连
 
     Raises:
-        Exception: Raised when multiple attempts to reconnect fail 多次尝试重连都无法连上
+        Exception: Raised when multiple attempts to reconnect fail.
+        多次尝试重连都无法连上
     """
     
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        count_retry = 0
-        while True:
-            if count_retry > 10:
+        for attempt in itertools.count(0):
+            if attempt > 10:
                 raise Exception("Database connection failed after multiple retries")
+            
             try:
                 result = func(*args, **kwargs)
-            except OperationalError:
-                count_retry += 1
-                Waiting.normal(10, "Reconnect in [n]s")
+            except sqlalchemy.exc.OperationalError as e:
+                if "attempt to write a readonly database" in str(e):
+                    raise DatabaseReadOnlyError
+                
+                time.sleep(3)
                 continue
+            
             break
+        
         return result
+
     return wrapper
 
 
@@ -43,7 +58,7 @@ class DB:
         self.engine = engine
     
     # Example
-    @_db_retry
+    @db_retry
     def save_job(
             self,
             order: str,
