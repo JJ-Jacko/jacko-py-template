@@ -5,7 +5,7 @@ import ctypes
 from sqlalchemy.engine import Engine
 from sqlmodel import create_engine
 
-from jacko_py_template.libs.datas import Job
+from jacko_py_template.datas import Job
 
 
 def run_in_administrator():

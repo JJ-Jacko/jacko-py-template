@@ -4,7 +4,7 @@ import functools
 
 import requests
 
-from jacko_py_template.libs.waiting import Waiting
+from jacko_py_template.waiting import Waiting
 
 
 def _web_retry(func):

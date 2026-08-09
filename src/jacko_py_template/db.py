@@ -7,8 +7,8 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import OperationalError
 from sqlmodel import Session
 
-from jacko_py_template.libs.datas import Job
-from jacko_py_template.libs.waiting import Waiting
+from jacko_py_template.datas import Job
+from jacko_py_template.waiting import Waiting
 
 
 _UNSET = object()

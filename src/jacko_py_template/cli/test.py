@@ -1,4 +1,4 @@
-from jacko_py_template.libs.log import get_logger
+from jacko_py_template.log import get_logger
 
 
 def run():
