@@ -2,6 +2,7 @@
 
 import functools
 import itertools
+import threading
 import time
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from jacko_py_template.other import get_fields_setted
 
 __all__ = [
     "DB",
+    "DBMT",
 ]
 
 
@@ -49,6 +51,15 @@ def db_retry(func):
         
         return result
 
+    return wrapper
+
+
+def thread_lock(func):
+    @functools.wraps(func)
+    def wrapper(self: "DB", *args, **kwargs):
+        with self.lock:
+            result = func(self, *args, **kwargs)
+        return result
     return wrapper
 
 
@@ -114,3 +125,33 @@ class DB:
                 s.add(Job(order=order, **updates))
             
             s.commit()
+
+
+class DBMT(DB):
+    """Database Multi Thread Support"""
+
+    lock: threading.Lock
+    
+    def __init__(
+            self,
+            database_file: Path,
+            lock: threading.Lock,
+            *,
+            read_only: bool
+    ):
+        """
+        Args:
+            read_only:
+                If you only want to query data, set it True.
+                Else you want to write data, set it False.
+
+        Raises:
+            FileNotFoundError: Database file does not exist when `read_only` set True.
+        """
+        
+        super().__init__(database_file, read_only=read_only)
+        self.lock = lock
+    
+    @thread_lock
+    def save_job(self, order, name = UNSET, address = UNSET):
+        return super().save_job(order, name, address)
