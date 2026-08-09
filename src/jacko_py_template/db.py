@@ -1,34 +1,15 @@
 """Database operations"""
 
 import functools
-from typing import Dict
 
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import OperationalError
 from sqlmodel import Session
 
 from jacko_py_template.datas import Job
+from jacko_py_template.types import UNSET
+from jacko_py_template.other import get_fields_setted
 from jacko_py_template.waiting import Waiting
-
-
-_UNSET = object()
-
-
-def _get_fields_setted(payload: Dict[str, any]):
-    """Get the fields that have been set in the payload 获取已设置的字段
-
-    Args:
-        payload: The payload containing the fields 包含字段的有效负载
-
-    Returns:
-        A dictionary containing only the fields that have been set 仅包含已设置字段的字典
-    """
-    
-    return {
-        k: v
-        for k, v in payload.items()
-        if v is not _UNSET
-    }
 
 
 def _db_retry(func):
@@ -66,14 +47,14 @@ class DB:
     def save_job(
             self,
             order: str,
-            name: str = _UNSET,
-            address: str = _UNSET
+            name: str = UNSET,
+            address: str = UNSET
     ):
         payload = {
             "name": name,
             "address": address
         }
-        updates = _get_fields_setted(payload)
+        updates = get_fields_setted(payload)
 
         with Session(self.engine) as s:
             job = s.get(Job, order)

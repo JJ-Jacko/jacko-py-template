@@ -41,6 +41,15 @@ def keywords_in_text(
 
 
 def get_fields_setted(payload: Dict[str, Any]):
+    """
+    Get the fields that have been set in the payload.
+    获取已设置的字段
+
+    Returns:
+        A dictionary containing only the fields that have been set.
+        仅包含已设置字段的字典
+    """
+    
     return {
         k: v
         for k, v in payload.items()
