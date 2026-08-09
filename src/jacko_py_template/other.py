@@ -1,6 +1,7 @@
 import json
 import tomllib
 from pathlib import Path
+from typing import Any
 from typing import Dict
 from typing import List
 
@@ -39,7 +40,7 @@ def keywords_in_text(
     return False
 
 
-def get_fields_setted(payload: Dict[str, any]):
+def get_fields_setted(payload: Dict[str, Any]):
     return {
         k: v
         for k, v in payload.items()
