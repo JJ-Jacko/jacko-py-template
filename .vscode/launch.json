@@ -2,26 +2,27 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Current",
+            "name": "Run",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "jacko_py_template.cli",
+            "console": "internalConsole"
+        },
+        {
+            "name": "Current File",
             "type": "debugpy",
             "request": "launch",
             "program": "${file}",
-            "console": "integratedTerminal"
+            "console": "internalConsole"
         },
         {
-            "name": "Remote",
+            "name": "Run Remote",
             "type": "debugpy",
             "request": "attach",
             "connect": {
-                "host": "192.168.0.111",
+                "host": "127.0.0.1",
                 "port": 5678
-            },
-            "pathMappings": [
-                {
-                    "localRoot": "${workspaceFolder}",
-                    "remoteRoot": "."
-                }
-            ]
-        },
+            }
+        }
     ]
 }
