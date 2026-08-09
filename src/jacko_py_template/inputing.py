@@ -2,6 +2,15 @@
 
 from typing import List
 
+from jacko_py_template.other import keywords_in_text
+
+
+__all__ = ["Inputer"]
+
+
+keywords_confirm = ["yeah", "yes", "ys", "y"]
+keywords_negative = ["no", "n"]
+
 
 class Inputer:
     @staticmethod
@@ -76,7 +85,7 @@ class Inputer:
                 return options.index(text)
 
     @staticmethod
-    def comfirmed(prompt: str):
+    def confirm(prompt: str):
         """
         Get the user confirmation.
         获取用户是否确定
@@ -84,11 +93,11 @@ class Inputer:
         
         while True:
             text = input(prompt)
+            text_lowered = text.lower()
 
-            match text.lower():
-                case "yes" | "ys" | "y":
-                    return True
-                case "no" | "n":
-                    return False
-                case _:
-                    continue
+            if keywords_in_text(keywords_confirm, text_lowered):
+                return True
+            elif keywords_in_text(keywords_negative, text_lowered):
+                return False
+            else:
+                continue
