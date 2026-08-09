@@ -4,7 +4,7 @@ import random
 import time
 
 
-class Waiting:
+class Waiter:
     large_cycle_time_min: int
     large_cycle_time_max: int
     small_cycle_time_min: int
