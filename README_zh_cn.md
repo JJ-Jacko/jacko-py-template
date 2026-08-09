@@ -10,22 +10,23 @@ Python 是一个具有很大历史包袱的语言，且现在官方并没有个�
 ```
 jacko_py_template/
 ├── src/jacko_py_template/  # 项目主要代码
-|   ├── libs/
-|   |   ├── db.py           # 数据库相关
-|   |   ├── web.py          # 网络请求相关
-|   |   |
-|   |   ├── dicts.py        # TypeDict 类
-|   |   ├── datas.py        # Dataclass 类
-|   |   ├── exceptions.py   # 异常类
-|   |   |
-|   |   ├── env.py          # 环境相关
-|   |   ├── inputing.py     # 输入相关
-|   |   ├── log.py          # 日志相关
-|   |   ├── waiting.py      # 等待相关
-|   |   |
-|   |   └── other.py        # 其他库
+|   ├── cli/                # 入口
 |   |
-|   └── main.py             # 入口
+|   ├── context.py          # 初始化共享内容
+|   ├── datas.py            # Dataclass 类
+|   ├── dicts.py            # TypeDict 类
+|   ├── exceptions.py       # 异常类
+|   ├── types.py            # 通用的类型注解
+|   |
+|   ├── env.py              # 环境相关
+|   ├── inputing.py         # 输入相关
+|   ├── log.py              # 日志相关
+|   ├── waiting.py          # 等待相关
+|   |
+|   ├── db.py               # 数据库相关
+|   ├── web.py              # 网络请求相关
+|   |
+|   └── other.py            # 其他库
 ├── test/                   # 项目测试代码
 ├── logs/                   # 运行日志
 ├── pyproject.toml          # Python 项目配置
@@ -50,11 +51,6 @@ uv sync
 
 ### 运行
 以下命令的创建可以在 `pyproject.toml` 文件中实现
-#### 搜索功能
 ```sh
-run-search
-```
-#### 补全功能
-```sh
-run-fill
+run-test
 ```

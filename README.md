@@ -10,22 +10,23 @@ This project is my personal Python project template, and I will add my own encap
 ```
 jacko_py_template/
 ├── src/jacko_py_template/  # Main project code
-|   ├── libs/
-|   |   ├── db.py           # Database related
-|   |   ├── web.py          # Network request related
-|   |   |
-|   |   ├── dicts.py        # TypeDict class
-|   |   ├── datas.py        # Dataclass class
-|   |   ├── exceptions.py   # Exception class
-|   |   |
-|   |   ├── env.py          # Environment related
-|   |   ├── inputing.py     # Input related
-|   |   ├── log.py          # Log related
-|   |   ├── waiting.py      # Waiting related
-|   |   |
-|   |   └── other.py        # Other libraries
+|   ├── cli/                # Entry point
 |   |
-|   └── main.py             # Entry point
+|   ├── context.py          # Initialize shared content
+|   ├── datas.py            # Dataclass class
+|   ├── dicts.py            # TypeDict class
+|   ├── exceptions.py       # Exception class
+|   ├── types.py            # Common type hint
+|   |
+|   ├── env.py              # Environment related
+|   ├── inputing.py         # Input related
+|   ├── log.py              # Log related
+|   ├── waiting.py          # Waiting related
+|   |
+|   ├── db.py               # Database related
+|   ├── web.py              # Network request related
+|   |
+|   └── other.py            # Other libraries
 ├── test/                   # Project test code
 ├── logs/                   # Runtime logs
 ├── pyproject.toml          # Python project configuration
@@ -50,11 +51,6 @@ uv sync
 
 ### Run
 The following commands can be created in the `pyproject.toml` file
-#### Search feature
 ```sh
-run-search
-```
-#### fill feature
-```sh
-run-fill
+run-test
 ```

@@ -10,22 +10,23 @@ Python 是一個具有很大歷史包袱的語言，且現在官方並沒有一�
 ```
 jacko_py_template/
 ├── src/jacko_py_template/  # 專案主要程式碼
-|   ├── libs/
-|   |   ├── db.py           # 資料庫相關
-|   |   ├── web.py          # 網路請求相關
-|   |   |
-|   |   ├── dicts.py        # TypeDict 類
-|   |   ├── datas.py        # Dataclass 類
-|   |   ├── exceptions.py   # 異常類
-|   |   |
-|   |   ├── env.py          # 環境相關
-|   |   ├── inputing.py     # 輸入相關
-|   |   ├── log.py          # 日誌相關
-|   |   ├── waiting.py      # 等待相關
-|   |   |
-|   |   └── other.py        # 其他函式庫
+|   ├── cli/                # 入口
 |   |
-|   └── main.py             # 入口
+|   ├── context.py          # 初始化共享内容
+|   ├── datas.py            # Dataclass 類
+|   ├── dicts.py            # TypeDict 類
+|   ├── exceptions.py       # 異常類
+|   ├── types.py            # 通用的類型注解
+|   |
+|   ├── env.py              # 環境相關
+|   ├── inputing.py         # 輸入相關
+|   ├── log.py              # 日誌相關
+|   ├── waiting.py          # 等待相關
+|   |
+|   ├── db.py               # 資料庫相關
+|   ├── web.py              # 網路請求相關
+|   |
+|   └── other.py            # 其他函式庫
 ├── test/                   # 專案測試程式碼
 ├── logs/                   # 執行日誌
 ├── pyproject.toml          # Python 專案設定
@@ -50,11 +51,6 @@ uv sync
 
 ### 執行
 以下命令可在 `pyproject.toml` 檔案中建立
-#### 搜尋功能
 ```sh
-run-search
-```
-#### 補全功能
-```sh
-run-fill
+run-test
 ```

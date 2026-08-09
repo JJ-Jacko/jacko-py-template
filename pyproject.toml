@@ -1,6 +1,10 @@
 [project]
 name = "jacko_py_template"
-version = "1.0"
+version = "2.0"
+description = "Python Personal Template"
+authors = [
+    { name = "Jacko", email = "l2982211930@163.com" }
+]
 dependencies = [
     "httpx",
     "sqlalchemy",
