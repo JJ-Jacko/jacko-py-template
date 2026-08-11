@@ -1,6 +1,6 @@
 # Jacko 自用 Python 專案模板
 
-**Languages:** [English](README.md) | [簡中](README_zh_cn.md)
+**Languages:** [English](README.md) | [简体中文](README_zh_cn.md)
 
 ## 📋 描述
 Python 是一個具有很大歷史包袱的語言，且現在官方並沒有一個現代化的模板規範，導致在使用過程中會遇到各種各樣的問題。

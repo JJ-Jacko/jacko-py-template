@@ -1,6 +1,6 @@
 # Jacko 自用 Python 项目模板
 
-**Languages:** [English](README.md) | [繁中](README_zh_hk.md)
+**Languages:** [English](README.md) | [繁體中文](README_zh_hk.md)
 
 ## 📋 描述
 Python 是一个具有很大历史包袱的语言，且现在官方并没有个现代化的模板规范，导致在使用过程中会遇到各种各样的问题。
