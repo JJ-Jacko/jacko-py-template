@@ -2,10 +2,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Run",
+            "name": "Test",
             "type": "debugpy",
             "request": "launch",
-            "module": "jacko_py_template.cli",
+            "module": "jacko_py_template.cli.test",
             "console": "internalConsole"
         },
         {
