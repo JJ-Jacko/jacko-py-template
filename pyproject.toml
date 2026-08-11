@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-run-test = "jacko_py_template.cli.test:run"
+run-test = "jacko_py_template.cli.test:main"
 
 [build-system]
 requires = ["hatchling"]
