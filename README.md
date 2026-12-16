@@ -8,7 +8,7 @@ This project is my personal Python project template, and I will add my own encap
 
 ## 📁 File Structure
 ```
-jacko_py_template/
+jacko-py-template/
 ├── src/jacko_py_template/  # Main project code
 |   ├── cli/                # Entry point
 |   |

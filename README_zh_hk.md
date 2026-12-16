@@ -8,7 +8,7 @@ Python 是一個具有很大歷史包袱的語言，且現在官方並沒有一�
 
 ## 📁 文件結構
 ```
-jacko_py_template/
+jacko-py-template/
 ├── src/jacko_py_template/  # 專案主要程式碼
 |   ├── cli/                # 入口
 |   |

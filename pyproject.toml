@@ -1,5 +1,5 @@
 [project]
-name = "jacko_py_template"
+name = "jacko-py-template"
 version = "2.0"
 description = "Python Personal Template"
 authors = [
